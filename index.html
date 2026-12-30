@@ -41,6 +41,18 @@ h1 { font-size: 2.5rem; color: var(--dark); line-height: 1.2; margin-bottom: 1re
 .tier ul { list-style: none; margin-top: 1rem; }
 .tier li { padding: 0.4rem 0; }
 .tier li::before { content: "✓ "; color: var(--primary); font-weight: bold; }
+.arch-intro { text-align: center; max-width: 760px; margin: 0.75rem auto 1.75rem; font-size: 1.05rem; color: var(--text); }
+.arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.arch-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--dark); border-radius: 12px; padding: 1.75rem; display: flex; flex-direction: column; }
+.arch-card.agent { border-top-color: var(--primary); }
+.arch-tag { display: inline-block; align-self: flex-start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; background: #f1f5f9; color: var(--dark); }
+.arch-card.agent .arch-tag { background: #dbeafe; color: #1e40af; }
+.arch-card h3 { color: var(--dark); font-size: 1.25rem; margin-bottom: 0.4rem; }
+.arch-sub { font-size: 0.95rem; color: #475569; margin-bottom: 1rem; }
+.arch-list { list-style: none; margin-bottom: 1.25rem; flex-grow: 1; }
+.arch-list li { padding: 0.38rem 0; font-size: 0.95rem; }
+.arch-list li::before { content: "• "; color: var(--primary); font-weight: 700; }
+.arch-foot { font-size: 0.85rem; color: #64748b; padding-top: 0.85rem; border-top: 1px solid var(--border); }
 footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1.5rem; margin-top: 4rem; font-size: 0.9rem; }
 footer a { color: var(--primary); text-decoration: none; margin: 0 0.75rem; }
 </style>
@@ -50,6 +62,7 @@ footer a { color: var(--primary); text-decoration: none; margin: 0 0.75rem; }
 <div class="nav">
 <a href="#" class="logo"><img src="clb_logo.jpg" alt="Logo" class="logo-img"> Carelum Lab | WiseWeb</a>
 <div class="nav-links">
+<a href="#architecture">How It Works</a>
 <a href="#features">Features</a>
 <a href="#editions">Free vs. Pro</a>
 <a href="https://github.com/wvbapp/wvbagent">WVB Agent</a>
@@ -66,10 +79,40 @@ footer a { color: var(--primary); text-decoration: none; margin: 0 0.75rem; }
 <span class="badge">CARELUM LAB • PRIVACY-FIRST SOFTWARE & AI Tools</span>
 <h1>WiseWeb: Smart Website Blocking &amp; Focus Control Without Cloud Tracking</h1>
 <div class="slogan">Let's browse wisely in a digital world!</div>
-<p>Break mindless scrolling habits and protect family browsing in two clicks. WiseWeb blocks distracting sites, locks SafeSearch, and keeps 100% of your browsing history locally on your device—no accounts, no cloud tracking, and works standalone right out of the box.</p>
+<p>Break mindless scrolling habits and protect family browsing in two clicks. WiseWeb pairs a standalone browser enforcer that works out of the box in 30 seconds with an optional self-hosted AI brain—keeping 100% of your browsing history under your control.</p>
 <a href="https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime" class="btn">Add to Chrome, Edge &amp; Chromium</a>
 <a href="https://addons.mozilla.org/en-US/firefox/addon/wiseweb-safety-productivity/" class="btn">Add to Firefox</a>
-<p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem;">Ready in 30 seconds — no account or server setup required</p>
+<p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem;">Works standalone out of the box — no account or server setup required</p>
+</section>
+
+<section id="architecture" class="section">
+<h2 style="text-align: center; color: var(--dark);">Two-Part Architecture: Local Enforcer + Optional AI Brain</h2>
+<p class="arch-intro">WiseWeb separates fast, deterministic enforcement from heavy AI and fleet management: the <strong>Browser Extension</strong> enforces your policies locally out of the box, while the optional <strong>WVB Agent</strong> adds local (or remote at your choice) real-time AI classification, centralized management, PDF reports, and email alerts.</p>
+<div class="arch-grid">
+<div class="arch-card enforcer">
+<span class="arch-tag">Part 1 • Policy Enforcer (Standalone)</span>
+<h3>WiseWeb Browser Extension</h3>
+<p class="arch-sub">Lightweight local executor for Chrome, Edge, and Firefox—ready in 30 seconds with zero backend required.</p>
+<ul class="arch-list">
+<li><strong>Out-of-the-Box Protection:</strong> Enforces Focus Mode, Browse schedules, SafeSearch, and 1,000+ built-in site categories immediately after install.</li>
+<li><strong>Millisecond Local Decisions:</strong> Evaluates URLs, custom allow/block rules, and final access decisions directly inside your browser.</li>
+<li><strong>100% Local Privacy:</strong> Browsing history and activity insights stay on your device unless you choose to connect your own Agent.</li>
+</ul>
+<div class="arch-foot">Free standalone tier • No account or server needed</div>
+</div>
+<div class="arch-card agent">
+<span class="arch-tag">Part 2 • Intelligence Brain &amp; Central Hub (Optional)</span>
+<h3>Self-Hosted WVB Agent</h3>
+<p class="arch-sub">Runs on your own Mac, Windows PC, or Docker server to power AI classification and multi-browser control.</p>
+<ul class="arch-list">
+<li><strong>Dynamic Real-Time Domain Classification:</strong> Analyzes brand-new and unknown websites on the fly using local Ollama (no URLs sent to the cloud) or your own OpenAI, Gemini, or Claude API key.</li>
+<li><strong>Central Extension Management:</strong> Push policies, manage multiple browsers across devices, and inspect activity from one Desktop or Mobile Web Console.</li>
+<li><strong>Visual PDF Insight Reports:</strong> Generate charts and detailed breakdowns of visited domains, categories, risk scores, age groups, and duration.</li>
+<li><strong>Automated Email Notifications:</strong> Receive scheduled or on-demand bundled PDF insight reports straight to your inbox via SMTP.</li>
+</ul>
+<div class="arch-foot">Optional upgrade (connects with Pro or 30-Day Trial license) • macOS, Windows &amp; Docker</div>
+</div>
+</div>
 </section>
 
 <section id="demo" class="section" style="text-align: center;">
@@ -127,11 +170,11 @@ footer a { color: var(--primary); text-decoration: none; margin: 0 0.75rem; }
 <p>Built for power users, families with multiple devices, and self-hosters.</p>
 <ul>
 <li>Supports up to 500,000 URLs from category databases</li>
-<li>Up to 10,000 static URLs &amp; 100 schedule rules (100 URLs per rule)</li>
+<li>Up to 10,000 URLs each in Always Allow &amp; Always Block lists &amp; 100 schedule rules (100 URLs per rule)</li>
 <li>Real-time AI site classification (Local Ollama or Cloud API)</li>
 <li>Centralized multi-browser management console</li>
-<li>Mobile web management &amp; automated PDF insight reports</li>
-<li>Enterprise MDM Ready (supports Chrome managed storage)</li>
+<li>Mobile web management, automated PDF insight reports &amp; email notifications</li>
+<li>Enterprise MDM Ready (supports Chrome, Edge &amp; Firefox managed storage)</li>
 </ul>
 <p style="margin-top: 1.5rem;">
 <a href="license.html" class="btn" style="margin: 0 0.5rem 0 0;">Get 30-Day Trial</a>
